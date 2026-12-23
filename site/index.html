@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf8f0">
-  <meta name="description" content="Runner puts large, easy-to-read running metrics on Apple Watch. Custom workouts on iPhone and Apple Watch are coming in the next update.">
+  <meta name="description" content="Runner puts large, easy-to-read running metrics on Apple Watch. Follow GPX routes on offline maps and run custom workouts.">
   <title>Runner – Running app for Apple Watch with big, clear metrics</title>
   <link rel="canonical" href="https://runner.flrgroup.se/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Runner">
   <meta property="og:title" content="Runner – Running app for Apple Watch with big, clear metrics">
-  <meta property="og:description" content="Runner puts large, easy-to-read running metrics on Apple Watch. Custom workouts on iPhone and Apple Watch are coming in the next update.">
+  <meta property="og:description" content="Runner puts large, easy-to-read running metrics on Apple Watch. Follow GPX routes on offline maps and run custom workouts.">
   <meta property="og:url" content="https://runner.flrgroup.se/">
   <meta property="og:image" content="https://runner.flrgroup.se/assets/social-preview.png">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <link rel="icon" type="image/png" href="./assets/app-icon.png">
   <link rel="apple-touch-icon" href="./assets/app-icon.png">
   <link rel="stylesheet" href="./assets/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Runner", "url": "https://runner.flrgroup.se/"}, {"@type": "MobileApplication", "name": "Runner – Running Watch", "alternateName": "Runner", "applicationCategory": "HealthApplication", "operatingSystem": "watchOS 26 or later, iOS 26 or later", "description": "Runner puts large, easy-to-read running metrics on Apple Watch. Custom workouts on iPhone and Apple Watch are coming in the next update.", "url": "https://runner.flrgroup.se/", "installUrl": "https://apps.apple.com/app/runner-running-watch/id6816334642", "image": "https://runner.flrgroup.se/assets/app-icon.png", "screenshot": "https://runner.flrgroup.se/assets/social-preview.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Runner", "url": "https://runner.flrgroup.se/"}, {"@type": "MobileApplication", "name": "Runner – Running Watch", "alternateName": "Runner", "applicationCategory": "HealthApplication", "operatingSystem": "watchOS 26 or later, iOS 26 or later", "description": "Runner puts large, easy-to-read running metrics on Apple Watch. Follow GPX routes on offline maps and run custom workouts.", "url": "https://runner.flrgroup.se/", "installUrl": "https://apps.apple.com/app/runner-running-watch/id6816334642", "image": "https://runner.flrgroup.se/assets/app-icon.png", "screenshot": "https://runner.flrgroup.se/assets/social-preview.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,6 +53,7 @@
         <figure class="product-figure">
           <div class="watch-demo" role="group" aria-label="Choose an example watch display">
             <input class="demo-choice" type="radio" id="demo-zones" name="watch-demo" checked>
+            <input class="demo-choice" type="radio" id="demo-workout" name="watch-demo">
             <input class="demo-choice" type="radio" id="demo-pace" name="watch-demo">
             <input class="demo-choice" type="radio" id="demo-average" name="watch-demo">
             <input class="demo-choice" type="radio" id="demo-lap" name="watch-demo">
@@ -66,11 +67,13 @@
                   <img class="screen-lap" src="./assets/watch-lap-pace.png" width="416" height="496" alt="Example Apple Watch display showing lap pace." loading="lazy">
                   <img class="screen-altitude" src="./assets/watch-altitude-gain.png" width="416" height="496" alt="Example Apple Watch display showing elevation gain." loading="lazy">
                   <img class="screen-zones" src="./assets/watch-heart-rate-zones.png" width="416" height="496" alt="Example Apple Watch display showing heart rate zones along the edge of the screen." loading="lazy">
+                  <img class="screen-workout" src="./assets/watch-custom-workout.png" width="416" height="496" alt="Example Apple Watch display during a custom workout: zone 3 at 148 bpm, on target, in the second of four training intervals with 2:15 remaining." loading="lazy">
                 </div>
               </div>
             </div>
             <div class="demo-labels">
               <label for="demo-zones">Zones</label>
+              <label for="demo-workout">Workout</label>
               <label for="demo-pace">Pace</label>
               <label for="demo-average">Average</label>
               <label for="demo-lap">Lap</label>
@@ -82,12 +85,28 @@
       </div>
     </section>
 
-    <section class="terrain-section" id="terrain" aria-labelledby="terrain-title">
-      <img class="terrain-image" src="./assets/trail-runner.jpg" width="1536" height="1024" alt="" loading="lazy">
-      <div class="terrain-content wrap">
-        <h2 id="terrain-title">From track to trail.</h2>
-        <p>See your GPS route colored by pace after an outdoor run. On the treadmill, Runner uses motion-based distance and pace.</p>
-        <a class="text-link" href="./technology/">Explore the technology</a>
+    <section class="map-section" id="maps" aria-labelledby="maps-title">
+      <div class="map-art">
+        <picture>
+          <source media="(max-width: 650px)" srcset="./assets/map-route-tall.webp" width="1290" height="2100">
+          <img class="map-image" src="./assets/map-route-wide.webp" width="3200" height="1800" alt="Trail map of a forest loop between lakes. A lime line shows the run so far, a blue dot the runner, and a pink line the rest of the planned route." loading="lazy">
+        </picture>
+        <div class="map-watch">
+          <div class="watch">
+            <img class="watch-art" src="./assets/watch-artwork.png" width="3000" height="2250" alt="" loading="lazy">
+            <div class="watch-screen">
+              <img src="./assets/watch-map.png" width="416" height="496" alt="The same run on Apple Watch: the map with the route ahead in pink and the track in lime, pace 5:13 per kilometre and distance 5.24 kilometres." loading="lazy">
+            </div>
+          </div>
+        </div>
+        <a class="map-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+      </div>
+      <div class="map-copy wrap">
+        <h2 id="maps-title">Know where the trail goes.</h2>
+        <p>Download a map on iPhone and take it with you on Apple Watch, no connection needed.</p>
+        <p>Import a GPX route and follow the pink line. Your own track is drawn on top in lime.</p>
+        <p class="map-note">Importing and previewing routes is free. Maps and routes on Apple Watch are part of Runner Pro.</p>
+        <a class="text-link" href="./support/#maps-and-routes">How maps and routes work</a>
       </div>
     </section>
 
@@ -95,8 +114,8 @@
       <div class="wrap feature-section">
         <div>
           <h2 id="pro-title">Runner Pro</h2>
-          <p>Record runs and track your core metrics for free. The one-time upgrade adds lap pace, outdoor elevation gain, and heart rate zones.</p>
-          <p>All Metrics becomes Runner Pro in the next update. Existing purchases carry over.</p>
+          <p>Record runs and track your core metrics for free. The one-time upgrade adds offline maps and routes on Apple Watch, custom workouts, lap pace, outdoor elevation gain, and heart rate zones.</p>
+          <p>Already bought All Metrics? It’s now Runner Pro, and your purchase carries over.</p>
           <a class="text-link" href="./support/#runner-pro">About Runner Pro</a>
         </div>
         <div class="training-details">
@@ -107,10 +126,19 @@
           </div>
           <div id="workouts">
             <h3>Custom workouts</h3>
-            <p>Coming in the next update. Build interval workouts for free on iPhone. With Runner Pro, follow them on Apple Watch with haptic cues on watchOS 27 or later.</p>
+            <p>Build interval workouts for free on iPhone. With Runner Pro, follow them on Apple Watch with haptic cues on watchOS 27 or later.</p>
             <a class="text-link" href="./support/#custom-workouts">About custom workouts</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="terrain-section" id="terrain" aria-labelledby="terrain-title">
+      <img class="terrain-image" src="./assets/trail-runner.jpg" width="1536" height="1024" alt="" loading="lazy">
+      <div class="terrain-content wrap">
+        <h2 id="terrain-title">From track to trail.</h2>
+        <p>See your GPS route colored by pace after an outdoor run. On the treadmill, Runner uses motion-based distance and pace.</p>
+        <a class="text-link" href="./technology/">Explore the technology</a>
       </div>
     </section>
 
